@@ -1,8 +1,8 @@
 {
     "id": "pf2e-rpg-numbers",
-    "title": "PF2e RPG Numbers & More",
-    "description": "A module that adds a lot neat rpg and anime themed effects to pf2e.",
-    "version": "#{VERSION}#",
+    "title": "PF2e RPG Numbers & More (한국어)",
+    "description": "Foundry VTT의 PF2e 시스템에 다양한 RPG·애니메이션 풍 연출(치명타 화면, 피해 숫자, 회피, 화면 흔들림 등)을 추가하는 모듈 — 한국어 번역본.",
+    "version": "14.0.1",
     "compatibility": {
         "minimum": "13",
         "verified": "14"
@@ -100,8 +100,8 @@
         }
     ],
     "styles": ["styles/style.css"],
-    "url": "#{URL}#",
-    "manifest": "#{MANIFEST}#",
-    "download": "#{DOWNLOAD}#",
+    "url": "https://github.com/sepi-toolbox/pf2e-rpg-numbers-ko",
+    "manifest": "https://raw.githubusercontent.com/sepi-toolbox/pf2e-rpg-numbers-ko/main/module.json",
+    "download": "https://github.com/sepi-toolbox/pf2e-rpg-numbers-ko/archive/refs/heads/main.zip",
     "readme": "https://github.com/chasarooniZ/pf2e-rpg-numbers/blob/master/README.md"
 }

@@ -1,5 +1,5 @@
 {
-    "I18N.LANGUAGE": "영어",
+    "I18N.LANGUAGE": "한국어",
     "pf2e-rpg-numbers": {
         "controls": {
             "finishing-move": {
@@ -15,9 +15,34 @@
             }
         },
         "module-settings": {
+            "version": "버전",
+            "settings-menu": {
+                "name": "PF2e RPG Numbers & More 설정",
+                "label": "설정 메뉴 열기",
+                "hint": "PF2e RPG Numbers & More의 설정입니다"
+            },
+            "notes": {
+                "requires-jb2a-premium": {
+                    "name": "JB2A+",
+                    "hint": "이 기능의 일부 또는 전체에 JB2A 프리미엄이 필요합니다"
+                },
+                "new-feature": {
+                    "hint": "새 기능!"
+                }
+            },
             "enabled": {
                 "name": "모듈 활성화",
                 "hint": "모듈의 기능을 활성화합니다."
+            },
+            "actor-settings": {
+                "player-enabled": {
+                    "name": "플레이어용 액터 설정 버튼 활성화",
+                    "hint": "플레이어가 치명타 등을 직접 설정할 수 있도록 액터 설정 버튼을 표시합니다"
+                },
+                "hide-button-text": {
+                    "name": "헤더 버튼 텍스트 숨기기",
+                    "hint": "헤더 버튼이 표시되는 여러 위치(액터 시트, 아이템 시트 등)에서 버튼의 텍스트를 숨깁니다"
+                }
             },
             "headers": {
                 "dmg-numbers": "피해량",
@@ -27,24 +52,30 @@
                 },
                 "screen-shake": "화면 흔들림",
                 "token-dmg-shake": {
-                    "title": "토큰 데미지 쉐이크",
-                    "scaling": "토큰 데미지 쉐이크 - 스케일링"
+                    "title": "토큰 데미지 쉐이크"
                 },
                 "shake-on-attack": "공격 시 흔들기",
+                "rotate": "회전",
                 "rotate-on-attack": "공격 시 회전",
+                "rotate-on-target": "대상 지정 시 회전",
+                "dodge-on-miss": "대상 회피",
                 "finishing-move": {
-                    "title": "마무리 동작",
-                    "pcs": "마무리 작업: PC 설정",
-                    "npcs": "마무리 동작: NPC 설정"
+                    "title": "마무리 동작"
                 },
                 "plus-one": "모든 +1 중요사항",
                 "critical": "치명타",
+                "burst-burrow": "분출/굴착",
                 "fromSoftware": {
+                    "title": "프롬 소프트웨어",
                     "elden-ring": {
                         "title": "엘든 링 팝업",
                         "noun-verbed": "명사 동사",
                         "death": "당신은 죽었습니다"
                     }
+                },
+                "versus": "VS 애니메이션",
+                "darkest-dungeon": {
+                    "stress": "다키스트 던전: 스트레스 / 안도"
                 },
                 "debug": "디버그"
             },
@@ -170,6 +201,15 @@
                             "crits-only": "치명타만"
                         }
                     },
+                    "show-on-token-type": {
+                        "name": "다음 액터에 대해 재생...",
+                        "hint": "PC, NPC, 또는 둘 다에 대해 효과음을 재생할지 선택합니다",
+                        "choices": {
+                            "pc": "PC",
+                            "npc": "NPC",
+                            "pc+npc": "PC & NPC"
+                        }
+                    },
                     "volume": {
                         "name": "SFX 볼륨 확인",
                         "hint": "SFX가 얼마나 시끄러운가요?"
@@ -270,33 +310,33 @@
                             "%-current-hp": "% 현재 HP",
                             "%-max-hp": "% 최대 HP"
                         }
-                    },
-                    "distance": {
-                        "name": "흔들림의 거리 측정",
-                        "hint": "흔들림 거리의 크기를 조정합니다(no = 크기 조정 없음, max = 이에 대한 설정을 최대값으로 처리, mid = 이에 대한 설정을 중간 값으로 처리)",
-                        "choices": {
-                            "no": "아니요",
-                            "max": "맥스",
-                            "mid": "가운데"
-                        }
-                    },
-                    "shakes": {
-                        "name": "흔들림의 규모 수",
-                        "hint": "흔들리는 횟수의 크기를 조정합니다(no = 크기 조정 없음, max = 설정을 최대값으로 처리, mid = 설정을 중간 값으로 처리)",
-                        "choices": {
-                            "no": "아니요",
-                            "max": "맥스",
-                            "mid": "가운데"
-                        }
-                    },
-                    "duration": {
-                        "name": "확장 기간",
-                        "hint": "흔들림의 크기 조정 지속 시간(no = 크기 조정 없음, max = 이에 대한 설정을 최대로 처리, mid = 이에 대한 설정을 중간 값으로 처리)",
-                        "choices": {
-                            "no": "아니요",
-                            "max": "맥스",
-                            "mid": "가운데"
-                        }
+                    }
+                }
+            },
+            "dodge-on-miss": {
+                "enabled": {
+                    "name": "대상 회피 활성화",
+                    "hint": "활성화하면 공격이 빗나갈 때 대상이 회피합니다"
+                },
+                "duration": {
+                    "name": "회피 지속 시간",
+                    "hint": "회피 애니메이션이 지속되는 시간(초)입니다"
+                },
+                "distance": {
+                    "name": "회피 거리",
+                    "hint": "토큰이 회피하는 거리(격자 단위)입니다"
+                },
+                "delay": {
+                    "name": "회피 지연",
+                    "hint": "발동 후 회피 애니메이션을 얼마나 지연시킬지(초)입니다"
+                },
+                "type": {
+                    "name": "회피 유형",
+                    "hint": "모든 토큰이 회피할지, 공격이 튕겨 나갈지(JB2A 프리미엄 필요), 또는 근력 대 민첩과 방패를 들었는지를 기준으로 자동 선택할지를 정합니다",
+                    "choices": {
+                        "auto": "자동",
+                        "dodge": "회피",
+                        "bounce-off": "튕겨내기"
                     }
                 }
             },
@@ -312,6 +352,20 @@
                 "scale-on-size": {
                     "name": "토큰 교체 기간 크기 조정 활성화",
                     "hint": "공격자의 크기에 따라 회전이 더 오래 걸릴 수 있도록 허용합니다(점유하는 사각형 수에 따라 조정됨)."
+                },
+                "default-rotation": {
+                    "name": "기본 회전",
+                    "hint": "별도로 지정하지 않은 토큰의 기본 회전값입니다"
+                }
+            },
+            "rotate-on-target": {
+                "enabled": {
+                    "name": "대상 지정 시 회전 활성화",
+                    "hint": "토큰을 대상으로 지정하면 사용자의 액터로 설정한 토큰(또는 선택한 토큰이 있으면 그 토큰)이 대상 쪽으로 돌아섰다가 원래 회전으로 되돌아옵니다. 회전 오프셋으로 토큰이 바라보는 방향을 설정할 수 있습니다."
+                },
+                "return": {
+                    "name": "복귀?",
+                    "hint": "대상 쪽으로 회전한 뒤 토큰이 이전의 원래 회전으로 되돌아와야 합니까?"
                 }
             },
             "critical": {
@@ -322,6 +376,10 @@
                 "player-enabled": {
                     "name": "중요한 애니메이션 활성화 - 당신을 위해",
                     "hint": "멋진 애니메이션을 활성화하여 치명타를 직접 보여주세요. "
+                },
+                "bypass-immunity": {
+                    "name": "면역 무시",
+                    "hint": "치명타에 면역인 생물에게도 치명타 애니메이션을 표시합니다"
                 },
                 "sound": {
                     "name": "중요한 애니메이션 사운드",
@@ -339,8 +397,13 @@
                     "name": "중요한 애니메이션 유형",
                     "hint": "중요한 애니메이션 유형 선택",
                     "choices": {
-                        "persona": "페르소나",
-                        "fire-emblem": "파이어 엠블렘"
+                        "darkest-dungeon-crisis": "다키스트 던전: 위기",
+                        "darkest-dungeon-virtue": "다키스트 던전: 미덕",
+                        "default": "—",
+                        "disgaea-7": "디스가이아 7",
+                        "fire-emblem": "파이어 엠블렘",
+                        "fullscreen": "전체 화면",
+                        "persona": "페르소나"
                     }
                 },
                 "show-on": {
@@ -374,6 +437,38 @@
                 "delay": {
                     "name": "지연",
                     "hint": "중요한 애니메이션이 나타날 때 지연되는 시간(초)"
+                }
+            },
+            "burst-burrow": {
+                "enabled": {
+                    "name": "분출/굴착 애니메이션 활성화",
+                    "hint": "활성화하면 토큰의 액터가 굴착 이동력을 가지고 있고 땅속(높이 0)에서 나오거나 들어갈 때 분출/굴착 애니메이션을 생성합니다. (작동하려면 JB2A 프리미엄 필요)"
+                },
+                "duration": {
+                    "name": "구멍 지속 시간",
+                    "hint": "구멍 애니메이션이 남아 있는 시간(초)입니다"
+                },
+                "persistent": {
+                    "name": "구멍 지속화",
+                    "hint": "구멍 애니메이션을 지속되게 합니다. 시퀀서 탭에서 수동으로 제거할 수 있으며, 제거하기 전까지 남아 있습니다."
+                },
+                "size-multiplier": {
+                    "name": "애니메이션 크기 배율",
+                    "hint": "애니메이션 크기 배율입니다 (기본값 1)"
+                },
+                "ignore-speed": {
+                    "name": "굴착 이동력 무시",
+                    "hint": "굴착 이동력이 없더라도 토큰이 땅을 팔 때 애니메이션을 재생합니다"
+                },
+                "burrow-anim": {
+                    "enabled": {
+                        "name": "굴착 이동 애니메이션 활성화",
+                        "hint": "활성화하면 굴착 중인 토큰을 이동시킬 때 *새로운* JB2A 굴착 애니메이션을 사용합니다 (이동 사이에는 토큰을 숨김)"
+                    },
+                    "depth": {
+                        "name": "굴착 이동 깊이",
+                        "hint": "굴착 애니메이션이 표시되는 토큰의 최저 고도입니다 (-10이면 애니메이션이 표시되려면 고도가 -10 이상이어야 함)"
+                    }
                 }
             },
             "finishing-move": {
@@ -485,6 +580,14 @@
                         "name": "만남이 끝나면 표시하시겠습니까?",
                         "hint": "조우가 끝나면 'Enemy Felled' 또는 추가한 텍스트를 표시하세요."
                     },
+                    "type": {
+                        "name": "효과 유형",
+                        "hint": "재생할 효과의 유형을 선택합니다",
+                        "choices": {
+                            "elden-ring": "엘든 링",
+                            "sekiro": "세키로"
+                        }
+                    },
                     "xp-threshold": {
                         "name": "만남 종료 XP 임계값",
                         "hint": "조우의 끝 텍스트를 표시하기 위한 조우의 XP 임계값입니다(항상 표시하려면 0으로 설정). "
@@ -516,6 +619,14 @@
                         "name": "소유한 캐릭터가 사망할 때 표시",
                         "hint": "사용자에게 할당된 캐릭터가 사망하면 PC에 이 메시지를 표시합니다."
                     },
+                    "type": {
+                        "name": "유형",
+                        "hint": "재생할 애니메이션의 유형을 선택합니다",
+                        "choices": {
+                            "elden-ring": "엘든 링",
+                            "sekiro": "세키로"
+                        }
+                    },
                     "font-size": {
                         "name": "당신은 죽었다 글꼴 크기",
                         "hint": "팝업의 글꼴 크기"
@@ -545,6 +656,44 @@
                     "hint": "수정자 문제와 관련된 기능을 추가합니다. "
                 }
             },
+            "versus": {
+                "combat-start": {
+                    "name": "전투 시작 시 표시?",
+                    "hint": "전투 시작 시 VS 애니메이션을 표시합니다. 비활성화하면 전투가 열린 상태에서 액터를 사용해 수동으로 발동해야 합니다"
+                },
+                "show-name": {
+                    "name": "팀 이름 표시?",
+                    "hint": "활성화하면 표시 전에 팀 이름을 입력하는 대화 상자가 나타납니다. (파티 팀 이름의 기본값은 활성 파티의 이름과 동일합니다)"
+                },
+                "duration": {
+                    "name": "지속 시간",
+                    "hint": "VS 애니메이션의 지속 시간(초)입니다"
+                }
+            },
+            "darkest-dungeon": {
+                "stress": {
+                    "enabled": {
+                        "name": "다키스트 던전 스트레스 / 안도 활성화",
+                        "hint": "이 기능을 활성화하여 아군 토큰에 대해 스트레스 및 안도 애니메이션을 표시합니다"
+                    },
+                    "include-target": {
+                        "name": "대상 포함?",
+                        "hint": "활성화하면 아군뿐 아니라 대상으로 지정된 토큰에도 스트레스 애니메이션을 표시합니다"
+                    },
+                    "duration": {
+                        "name": "지속 시간(초)",
+                        "hint": "각 애니메이션이 재생되는 시간(초)입니다"
+                    },
+                    "delay-per-token": {
+                        "name": "토큰 간 지연(ms)",
+                        "hint": "다음 토큰에서 다음 애니메이션을 재생하기 전까지 대기하는 시간입니다"
+                    },
+                    "volume": {
+                        "name": "볼륨",
+                        "hint": "스트레스 효과음의 볼륨입니다"
+                    }
+                }
+            },
             "debug-mode": {
                 "name": "디버그 모드",
                 "hint": "콘솔이 다양한 내용에 대한 메시지를 받도록 합니다."
@@ -558,8 +707,7 @@
                     "import": "설정 가져오기",
                     "footer": {
                         "save": "저장",
-                        "submit": "제출",
-                        "cancel": "취소"
+                        "submit": "제출"
                     }
                 },
                 "notification": {
@@ -574,63 +722,144 @@
                     "critical": "치명타",
                     "text": "텍스트",
                     "misc": "기타"
+                },
+                "table-of-contents": "목차",
+                "tooltip": {
+                    "new-feature": "새 기능"
                 }
             },
             "import": {
                 "title": "PF2e RPG 설정 가져오기",
                 "content": "설정 JSON 업로드",
                 "buttons": {
-                    "import": "가져오기",
-                    "cancel": "취소"
+                    "import": "가져오기"
                 },
                 "notification": {
                     "success": "PF2e RPG 설정이 가져오기되었습니다!",
                     "failure": "PF2e RPG 설정 가져오기에 실패했습니다 :("
                 }
+            },
+            "actor-settings": {
+                "label": "PF2e RPG #s",
+                "title": "PF2e RPG #s 액터 설정",
+                "critical": {
+                    "headers": {
+                        "default": "기본",
+                        "checks": "판정"
+                    },
+                    "tooltip": {
+                        "test": "현재 설정으로 치명타 애니메이션 테스트"
+                    },
+                    "buttons": {
+                        "test": "테스트"
+                    },
+                    "enabled": {
+                        "name": "활성화 재정의?",
+                        "hint": "이 치명타 애니메이션의 활성화 여부를 재정의합니다",
+                        "choices": {
+                            "default": "—",
+                            "on": "켜기",
+                            "off": "끄기"
+                        }
+                    },
+                    "art": {
+                        "name": "아트",
+                        "hint": "치명타에 표시할 이미지/영상입니다"
+                    },
+                    "offset-x": {
+                        "name": "X 오프셋",
+                        "hint": "화면 너비의 % 값입니다. 100이면 오른쪽으로 이동합니다"
+                    },
+                    "offset-y": {
+                        "name": "Y 오프셋",
+                        "hint": "화면 높이의 % 값입니다. 100이면 아래로 이동합니다"
+                    },
+                    "scale": {
+                        "name": "크기 배율",
+                        "hint": "이미지 크기를 조절하는 배율입니다"
+                    },
+                    "rotation": {
+                        "name": "회전",
+                        "hint": "치명타 효과를 회전시키는 정도입니다"
+                    },
+                    "sfx": {
+                        "name": "SFX",
+                        "hint": "기본 치명타 소리를 사용자 지정 소리로 재정의하려면 설정하세요."
+                    },
+                    "volume": {
+                        "name": "볼륨",
+                        "hint": "기본 치명타 소리 볼륨에 곱할 값입니다 (예: 50% * 200% = 100%)"
+                    },
+                    "type": {
+                        "name": "치명타 유형 재정의",
+                        "hint": "치명타 애니메이션의 유형을 선택합니다 (기본으로 두면 월드 설정을 사용)"
+                    },
+                    "color": {
+                        "name": "색상",
+                        "hint": "기본 치명타 색상을 재정의하려면 설정하세요"
+                    },
+                    "duration": {
+                        "name": "지속 시간",
+                        "hint": "애니메이션이 재생되는 시간(초)입니다. 0으로 설정하면 월드 설정의 지속 시간을 사용합니다"
+                    },
+                    "imagedelay": {
+                        "name": "아트 지연",
+                        "hint": "아트를 지연시키는 시간(초)입니다. 치명타 소리에는 영향을 주지 않으며 전체 지연에 더해집니다"
+                    }
+                },
+                "token": {
+                    "rotation-offset": {
+                        "name": "공격 시 회전 - 회전 오프셋",
+                        "hint": "공격 시 회전의 오프셋을 설정합니다. 아래 ⬇ 0, 오른쪽 ➡ 90, 위 ⬆ 180, 왼쪽 ⬅ 270"
+                    },
+                    "dodge-on-miss": {
+                        "type": {
+                            "name": "회피 유형",
+                            "hint": "이 토큰의 회피 유형을 재정의할지 선택합니다",
+                            "choices": {
+                                "default": "—",
+                                "dodge": "회피",
+                                "bounce-off": "튕겨내기"
+                            }
+                        }
+                    }
+                }
+            },
+            "item": {
+                "finishing-move": {
+                    "name": "마무리 동작 이름",
+                    "hint": "마무리 동작의 이름입니다. '|'로 줄을 나눌 수 있습니다 (예: '1번째 줄|2번째 줄')"
+                }
+            },
+            "versus": {
+                "name": {
+                    "party": "파티 팀 이름",
+                    "opponent": "상대 팀 이름",
+                    "title": "팀 이름 입력"
+                },
+                "tooltip": {
+                    "party-name": "파티의 기본 이름은 현재 활성 파티 액터에 설정한 이름입니다"
+                },
+                "button": {
+                    "yes": "애니메이션 재생",
+                    "no": "애니메이션 취소"
+                }
             }
         },
         "display-text": {
-            "outcomes": {
-                "criticalFailure": "중대한 실패",
-                "failure": "실패",
-                "success": "성공",
-                "criticalSuccess": "중요한 성공"
-            }
-        },
-        "token-options": {
-            "tab-label": "PF2e RPG #",
-            "rotation-offset": {
-                "name": "공격 켜기 - 회전 오프셋",
-                "hint": "공격 회전 켜기를 상쇄할 정도를 설정합니다. "
-            },
-            "fire-emblem-img": {
-                "name": "파이어 엠블렘 크리티컬 픽",
-                "hint": "'Fire Emblem' 선택 시 토큰의 치명타에 대해 표시되는 이미지"
-            },
-            "persona-img": {
-                "name": "페르소나 크리티컬 픽",
-                "hint": "'페르소나'를 선택한 경우 토큰의 치명타에 대해 표시되는 이미지"
-            },
-            "crit": {
-                "offset-x": {
-                    "name": "치명타 X 오프셋",
-                    "hint": "이것은 %이므로 100이면 전체 이미지 길이만큼 오른쪽으로 이동합니다."
+            "notifications": {
+                "migrate-token-settings-12-7": "{actorName}의 PF2e RPG # 플래그를 마이그레이션하는 중",
+                "finishing-move": {
+                    "settings": {
+                        "item": {
+                            "update": "마무리 동작 이름이 다음으로 갱신됨: {newValue}"
+                        }
+                    }
                 },
-                "offset-y": {
-                    "name": "치명타 Y 오프셋",
-                    "hint": "이는 %이므로 100이면 전체 이미지 길이를 한 단계 아래로 이동합니다."
-                },
-                "scale": {
-                    "name": "치명타 규모",
-                    "hint": "% 단위로 확대할 치명타 이미지 크기"
-                },
-                "rotation": {
-                    "name": "치명타 로테이션",
-                    "hint": "치명타 효과를 얼마나 회전시킬 것인가"
-                },
-                "sfx": {
-                    "name": "치명타 SFX",
-                    "hint": "기본 치명타 사운드를 사용자 정의 사운드로 재정의하려면 이를 설정하세요."
+                "critical": {
+                    "failure": {
+                        "error": "오류: 잘못된 구성입니다. 이 액터의 대실패 치명타 유형을 설정하세요"
+                    }
                 }
             }
         },
@@ -638,6 +867,16 @@
             "activate-finishing-move": {
                 "name": "마무리 동작 활성화",
                 "hint": "활성화한 경우 마무리 동작을 활성화합니다."
+            },
+            "activate-critical": {
+                "success": {
+                    "name": "대성공 애니메이션 발동",
+                    "hint": "선택한 토큰에 대성공 애니메이션을 발동합니다"
+                },
+                "failure": {
+                    "name": "대실패 애니메이션 발동",
+                    "hint": "선택한 토큰에 대실패 애니메이션을 발동합니다"
+                }
             }
         }
     }
